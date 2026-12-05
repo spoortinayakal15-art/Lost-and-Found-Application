@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Lost & Found Application</h1>
+        <p>Helping people find their lost belongings</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Report Lost or Found Item</h2>
+
+            <form action="/add" method="POST">
+
+                <label>Item Name</label>
+                <input type="text" name="name" placeholder="Enter item name" required>
+
+                <label>Category</label>
+                <input type="text" name="category" placeholder="Example: Electronics" required>
+
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe the item" required></textarea>
+
+                <label>Location</label>
+                <input type="text" name="location" placeholder="Where was it lost or found?" required>
+
+                <label>Item Status</label>
+                <select name="status" required>
+                    <option value="Lost">Lost Item</option>
+                    <option value="Found">Found Item</option>
+                </select>
+
+                <button type="submit">Submit Report</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Lost and Found Items</h2>
+
+            {% for item in items %}
+                <div class="item">
+                    <h3>{{ item.name }}</h3>
+                    <p><b>Category:</b> {{ item.category }}</p>
+                    <p><b>Description:</b> {{ item.description }}</p>
+                    <p><b>Location:</b> {{ item.location }}</p>
+                    <p><b>Status:</b> {{ item.status }}</p>
+                </div>
+            {% else %}
+                <p>No items reported yet.</p>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Lost & Found Application | Python Mini Project</p>
+    </footer>
+
+</body>
+</html>

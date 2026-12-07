@@ -1,1 +1,2 @@
-project maintained using git version control
+project progress is maintained  using Git and GitHub
+
